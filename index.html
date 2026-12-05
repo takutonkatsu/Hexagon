@@ -3,691 +3,287 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="リアルタイム対戦ボールパズル「ヘキサゴン」の公式サイトです。">
+  <title>ヘキサゴン｜6つつなげて消す、リアルタイム対戦ボールパズル</title>
+  <meta name="description" content="ヘキサゴンは、同じ色のボールを6つつなげて消すリアルタイム対戦パズルゲームです。全国のプレイヤーと競うランク戦、毎日変わる60秒のデイリーチャレンジ、フレンド対戦などが遊べます。iPhone・iPad対応、無料。">
+  <link rel="canonical" href="https://takutonkatsu.com/Hexagon/">
+  <meta name="theme-color" content="#090c13">
+  <meta name="apple-itunes-app" content="app-id=6766177240">
+  <meta property="og:site_name" content="ヘキサゴン 公式サイト">
   <meta property="og:url" content="https://takutonkatsu.com/Hexagon/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ヘキサゴン 公式サイト">
-  <meta property="og:description" content="6つをつなげて消す、リアルタイム対戦ボールパズル。">
-  <meta property="og:image" content="https://takutonkatsu.com/Hexagon/assets/images/appstore/android-feature.png">
-  <link rel="icon" type="image/png" href="./assets/images/Hexagon_icon.png">
-  <link rel="apple-touch-icon" href="./assets/images/Hexagon_icon.png">
-  <title>ヘキサゴン 公式サイト</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --header-h: 66px;
-      --bg: #0b0b0c;
-      --ink: #f4f0e8;
-      --muted: #a7a099;
-      --line: rgba(244, 240, 232, .18);
-      --line-strong: rgba(244, 240, 232, .34);
-      --yellow: #f5c84b;
-      --blue: #51b8ff;
-      --panel: rgba(244, 240, 232, .07);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-width: 320px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-      line-height: 1.65;
-    }
-
-    a { color: inherit; }
-
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .site-header {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 20;
-      border-bottom: 1px solid rgba(244, 240, 232, .14);
-      background: rgba(11, 11, 12, .72);
-      backdrop-filter: blur(18px);
-    }
-
-    .nav,
-    .section-inner {
-      width: min(1180px, calc(100% - 36px));
-      margin: 0 auto;
-    }
-
-    .nav {
-      min-height: var(--header-h);
-      display: grid;
-      grid-template-columns: auto auto;
-      gap: 22px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-
-    .brand .brand-copy {
-      display: grid;
-      gap: 2px;
-    }
-
-    .brand strong {
-      display: block;
-      font-size: 1rem;
-      font-weight: 950;
-      letter-spacing: .04em;
-      line-height: 1.1;
-    }
-
-    .brand-copy span {
-      display: block;
-      color: var(--muted);
-      font-size: .68rem;
-      font-weight: 850;
-      letter-spacing: .16em;
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-
-    .menu-toggle {
-      width: 44px;
-      height: 44px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      justify-self: end;
-      gap: 5px;
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(11, 11, 12, .42);
-      color: var(--ink);
-      cursor: pointer;
-      appearance: none;
-      line-height: 0;
-    }
-
-    .menu-toggle span,
-    .menu-toggle::before,
-    .menu-toggle::after {
-      content: "";
-      display: block;
-      flex: 0 0 auto;
-      width: 18px;
-      height: 1.5px;
-      border-radius: 999px;
-      background: currentColor;
-      transition: transform .18s ease, opacity .18s ease;
-    }
-
-    .menu-toggle[aria-expanded="true"]::before {
-      transform: translateY(6.5px) rotate(45deg);
-    }
-
-    .menu-toggle[aria-expanded="true"] span {
-      opacity: 0;
-    }
-
-    .menu-toggle[aria-expanded="true"]::after {
-      transform: translateY(-6.5px) rotate(-45deg);
-    }
-
-    .tabs {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: max(18px, calc((100vw - 1180px) / 2));
-      width: min(320px, calc(100vw - 36px));
-      display: grid;
-      gap: 0;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: rgba(11, 11, 12, .94);
-      box-shadow: 0 22px 70px rgba(0, 0, 0, .42);
-      backdrop-filter: blur(18px);
-      overflow: hidden;
-    }
-
-    .tabs[hidden] {
-      display: none;
-    }
-
-    .tabs a {
-      color: var(--muted);
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid rgba(244, 240, 232, .12);
-      padding: 0 18px;
-      font-size: .88rem;
-      font-weight: 850;
-      letter-spacing: .06em;
-      text-decoration: none;
-    }
-
-    .tabs a:last-child {
-      border-bottom: 0;
-    }
-
-    .tabs a:hover,
-    .tabs a:focus-visible {
-      color: var(--ink);
-      background: rgba(244, 240, 232, .06);
-      outline: none;
-    }
-
-    .hero {
-      position: relative;
-      min-height: 86svh;
-      padding: 130px 0 74px;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      align-items: end;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: var(--header-h) 0 0;
-      z-index: -2;
-      background: #0b0b0c;
-    }
-
-    .hero-bg img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center top;
-      filter: saturate(.95) contrast(1.02);
-      opacity: .78;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background:
-        linear-gradient(90deg, rgba(11, 11, 12, .96) 0%, rgba(11, 11, 12, .72) 48%, rgba(11, 11, 12, .42) 100%),
-        linear-gradient(0deg, #0b0b0c 0%, rgba(11, 11, 12, .1) 46%, rgba(11, 11, 12, .38) 100%);
-    }
-
-    .kicker,
-    .section-label {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: .78rem;
-      font-weight: 900;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 920px;
-      font-size: 7.4rem;
-      line-height: .9;
-      letter-spacing: 0;
-    }
-
-    .lead {
-      margin: 28px 0 0;
-      max-width: 720px;
-      color: var(--ink);
-      font-size: 1.52rem;
-      font-weight: 850;
-      line-height: 1.6;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 34px;
-    }
-
-    .button {
-      min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 0;
-      border-bottom: 1px solid var(--line-strong);
-      border-radius: 0;
-      padding: 0 2px 6px;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-size: .92rem;
-      font-weight: 900;
-      letter-spacing: .04em;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .button.primary {
-      border-bottom-color: rgba(245, 200, 75, .84);
-      color: var(--ink);
-    }
-
-    .button.primary::after {
-      content: "↗";
-      margin-left: 10px;
-      color: var(--yellow);
-      font-size: .95em;
-    }
-
-    .button:hover,
-    .button:focus-visible {
-      color: var(--yellow);
-      border-bottom-color: var(--yellow);
-      outline: none;
-    }
-
-    section {
-      border-bottom: 1px solid var(--line);
-      padding: 84px 0;
-    }
-
-    .statement {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 4rem;
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-
-    .statement p,
-    .section-copy,
-    .form-help {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1rem;
-      font-weight: 730;
-    }
-
-    .rules {
-      display: grid;
-      gap: 0;
-      border-top: 1px solid var(--line);
-      margin-top: 34px;
-    }
-
-    .rule {
-      display: grid;
-      grid-template-columns: 170px 1fr;
-      gap: 28px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .rule strong {
-      color: var(--ink);
-      font-size: 1.08rem;
-    }
-
-    .rule span {
-      color: var(--muted);
-      font-weight: 720;
-    }
-
-    .screens {
-      width: min(920px, 100%);
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 30px;
-    }
-
-    .screens img {
-      width: 100%;
-      max-height: 320px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #111;
-      object-fit: contain;
-    }
-
-    .contact-form {
-      max-width: 760px;
-      display: grid;
-      gap: 14px;
-      margin-top: 30px;
-      border-top: 1px solid var(--line);
-      padding-top: 26px;
-    }
-
-    #contact { scroll-margin-top: 88px; }
-
-    label {
-      display: grid;
-      gap: 7px;
-      color: var(--ink);
-      font-size: .9rem;
-      font-weight: 850;
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      border: 1px solid rgba(244, 240, 232, .22);
-      border-radius: 8px;
-      padding: 13px 14px;
-      background: rgba(244, 240, 232, .06);
-      color: var(--ink);
-      font: inherit;
-      font-weight: 720;
-    }
-
-    textarea {
-      min-height: 132px;
-      resize: vertical;
-    }
-
-    input:focus,
-    textarea:focus {
-      border-color: rgba(245, 200, 75, .82);
-      outline: none;
-    }
-
-    footer {
-      width: min(1180px, calc(100% - 36px));
-      margin: 0 auto;
-      padding: 32px 0;
-      color: var(--muted);
-      font-size: .82rem;
-      font-weight: 720;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    footer a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    @media (max-width: 880px) {
-      .statement {
-        grid-template-columns: 1fr;
-      }
-
-      .nav {
-        grid-template-columns: auto auto;
-      }
-
-      h1 {
-        font-size: 5.2rem;
-      }
-
-      h2 {
-        font-size: 3rem;
-      }
-    }
-
-    @media (max-width: 560px) {
-      :root {
-        --header-h: 74px;
-      }
-
-      .nav {
-        grid-template-columns: auto auto;
-        padding: 0;
-      }
-
-      .tabs {
-        top: calc(100% + 8px);
-        right: 18px;
-      }
-
-      .screens {
-        display: flex;
-        width: 100%;
-        gap: 10px;
-        overflow-x: auto;
-        padding-bottom: 2px;
-        scroll-snap-type: x mandatory;
-      }
-
-      .screens img {
-        flex: 0 0 min(138px, 38vw);
-        max-height: 300px;
-        scroll-snap-align: start;
-      }
-
-      .hero {
-        min-height: 82svh;
-        padding-top: 170px;
-      }
-
-      h1 {
-        font-size: 3.55rem;
-      }
-
-      h2 {
-        font-size: 2.25rem;
-      }
-
-      .lead {
-        font-size: 1.14rem;
-      }
-
-      section {
-        padding: 62px 0;
-      }
-
-      .rule {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-
-      .actions .button,
-      .contact-form .button {
-        width: fit-content;
-      }
-
-      .brand-icon {
-        width: 34px;
-        height: 34px;
-      }
-    }
-  </style>
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="ヘキサゴン｜リアルタイム対戦ボールパズル">
+  <meta property="og:description" content="同じ色のボールを6つつなげて消す、リアルタイム対戦パズル。ランク戦、デイリーチャレンジ、フレンド対戦で腕を競おう。">
+  <meta property="og:image" content="https://takutonkatsu.com/Hexagon/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ヘキサゴン リアルタイム対戦ボールパズル">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/img/icon-180.png">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "ヘキサゴン",
+    "alternateName": "Hexagon",
+    "operatingSystem": "iOS",
+    "applicationCategory": "GameApplication",
+    "description": "同じ色のボールを6つつなげて消す、リアルタイム対戦ボールパズル。",
+    "url": "https://takutonkatsu.com/Hexagon/",
+    "installUrl": "https://apps.apple.com/jp/app/id6766177240",
+    "image": "https://takutonkatsu.com/Hexagon/assets/img/icon-192.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "author": { "@type": "Person", "name": "Takutonkatsu" }
+  }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">本文へ移動</a>
+
   <header class="site-header">
-    <nav class="nav" aria-label="サイト内ナビゲーション">
-      <a class="brand" href="./index.html" aria-label="ヘキサゴン公式サイト ホーム">
-        <img class="brand-icon" src="./assets/images/Hexagon_icon.png" alt="">
-        <span class="brand-copy">
-          <strong>ヘキサゴン</strong>
-          <span>Official Site</span>
-        </span>
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="ヘキサゴン 公式サイト ホーム">
+        <img src="./assets/img/icon-192.webp" alt="" width="34" height="34">
+        ヘキサゴン
       </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="メニューを開く" aria-controls="siteMenu" aria-expanded="false">
-        <span></span>
-      </button>
-      <div class="tabs" id="siteMenu" hidden>
-        <a href="./terms.html">利用規約</a>
-        <a href="./privacy.html">プライバシーポリシー</a>
-        <a href="./tokushoho.html">特定商取引法表記</a>
+      <nav class="site-nav" aria-label="サイト内">
+        <a href="#howto">遊び方</a>
+        <a href="#features">特長</a>
         <a href="#contact">お問い合わせ</a>
-      </div>
-    </nav>
+        <a class="btn small" href="https://apps.apple.com/jp/app/id6766177240">App Store で入手</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero" aria-label="ヘキサゴン">
-      <div class="hero-bg" aria-hidden="true">
-        <img src="./assets/images/appstore/android-feature.png" alt="">
-      </div>
-      <div class="section-inner">
-        <p class="kicker">Hexagon</p>
-        <h1>ヘキサゴン</h1>
-        <p class="lead">6つをつなげて消す、リアルタイム対戦ボールパズル。連鎖を組み、盤面を整え、相手より先に勝利を狙う。</p>
-        <div class="actions">
-          <a class="button primary" href="https://apps.apple.com/jp/app/id6766177240">App Store で入手</a>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="about-title">
-      <div class="section-inner statement">
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
         <div>
-          <p class="section-label">About</p>
-          <h2 id="about-title">短いルールで、盤面を読む。</h2>
+          <p class="eyebrow">リアルタイム対戦ボールパズル</p>
+          <h1 id="hero-title">ヘキサゴン</h1>
+          <p class="tagline">6つつなげて消す。<br>読み合いで、勝つ。</p>
+          <p class="lead">同じ色のボールを6つつなげるだけの、すぐ覚えられるルール。フォーメーションを決めれば盤面が一気に片づきます。全国のプレイヤーと、その場で1対1の勝負を。</p>
+          <div class="cta-row">
+            <a class="btn large" href="https://apps.apple.com/jp/app/id6766177240">App Store で無料ダウンロード</a>
+          </div>
+          <ul class="chips">
+            <li>iPhone・iPad</li>
+            <li>無料（広告・アプリ内課金あり）</li>
+            <li>1対1のオンライン対戦</li>
+          </ul>
         </div>
-        <div>
-          <p class="section-copy">同じ色のボールを6つつなげるだけ。けれど、どこに置くか、いつ消すか、次に何を残すかで展開は変わります。</p>
-          <div class="rules">
-            <div class="rule">
-              <strong>Connect</strong>
-              <span>同じ色を6つつなげて消す。</span>
-            </div>
-            <div class="rule">
-              <strong>Chain</strong>
-              <span>次の形を残しながら、連鎖を狙う。</span>
-            </div>
-            <div class="rule">
-              <strong>Battle</strong>
-              <span>リアルタイムで相手と競い、勝利を目指す。</span>
-            </div>
+        <div class="hero-phones">
+          <div class="phone back">
+            <img src="./assets/img/screen-formation-400.webp" alt="" width="400" height="869">
+          </div>
+          <div class="phone front">
+            <img src="./assets/img/screen-ranked-400.webp" srcset="./assets/img/screen-ranked-400.webp 400w, ./assets/img/screen-ranked-720.webp 720w" sizes="(min-width: 820px) 312px, 61vw" alt="対戦中の画面。上に相手、下に自分の盤面が並び、色とりどりのボールが積まれている" width="720" height="1564" fetchpriority="high">
           </div>
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="screens-title">
-      <div class="section-inner">
-        <p class="section-label">Screens</p>
-        <h2 id="screens-title">ゲーム画面</h2>
-        <p class="section-copy">実際のプレイ画面です。</p>
-        <div class="screens">
-          <img src="./assets/images/appstore/iphone-01.png" alt="ヘキサゴンのスクリーンショット1">
-          <img src="./assets/images/appstore/iphone-02.png" alt="ヘキサゴンのスクリーンショット2">
-          <img src="./assets/images/appstore/iphone-03.png" alt="ヘキサゴンのスクリーンショット3">
-          <img src="./assets/images/appstore/iphone-04.png" alt="ヘキサゴンのスクリーンショット4">
-          <img src="./assets/images/appstore/iphone-05.png" alt="ヘキサゴンのスクリーンショット5">
-          <img src="./assets/images/appstore/iphone-06.png" alt="ヘキサゴンのスクリーンショット6">
+    <section class="section" id="howto" aria-labelledby="howto-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="howto-title">遊び方は、かんたん</h2>
+          <p>3つ1組のボールを落として、同じ色をつなげていきます。</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>落とす</h3>
+            <p>上から来る3つ1組のボールを、左右に動かし、回して、好きな場所に落とします。</p>
+          </li>
+          <li>
+            <h3>6つつなげる</h3>
+            <p>同じ色が6つ以上つながると消えます。次に来るボールを見ながら形を作りましょう。</p>
+          </li>
+          <li>
+            <h3>フォーメーションを決める</h3>
+            <p>決まった形で消すと、盤面にある同じ色のボールがまとめて消えます。</p>
+          </li>
+        </ol>
+        <ul class="formations" aria-label="フォーメーションの種類">
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#3fd8f4"><circle cx="22" cy="14.7" r="9"/><circle cx="42" cy="14.7" r="9"/><circle cx="12" cy="32" r="9"/><circle cx="52" cy="32" r="9"/><circle cx="22" cy="49.3" r="9"/><circle cx="42" cy="49.3" r="9"/></g></svg>
+            <div><strong>ヘキサゴン</strong><span>6つで輪を作る形</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#f7cd55"><circle cx="32" cy="14.7" r="9"/><circle cx="22" cy="32" r="9"/><circle cx="42" cy="32" r="9"/><circle cx="12" cy="49.3" r="9"/><circle cx="32" cy="49.3" r="9"/><circle cx="52" cy="49.3" r="9"/></g></svg>
+            <div><strong>ピラミッド</strong><span>3・2・1と積んだ三角形</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#ff7fb0"><circle cx="7" cy="32" r="5"/><circle cx="17" cy="32" r="5"/><circle cx="27" cy="32" r="5"/><circle cx="37" cy="32" r="5"/><circle cx="47" cy="32" r="5"/><circle cx="57" cy="32" r="5"/></g></svg>
+            <div><strong>ストレート</strong><span>6つを一直線に並べた形</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="features-title">ヘキサゴンの特長</h2>
+          <p>ひとりでじっくりも、誰かと真剣勝負も。</p>
+        </div>
+        <div class="features">
+          <article class="feature purple">
+            <div>
+              <span class="label">ランク戦</span>
+              <h3>全国のライバルと、リアルタイム対戦</h3>
+              <p>全国のプレイヤーとすぐにマッチング。勝ってレートを上げ、シーズンごとのランキングで上位をめざしましょう。</p>
+            </div>
+            <div class="phone">
+              <img src="./assets/img/screen-ranking-400.webp" srcset="./assets/img/screen-ranking-400.webp 400w, ./assets/img/screen-ranking-720.webp 720w" sizes="(min-width: 820px) 260px, 230px" alt="ランキング画面。シーズンのレート順にプレイヤーが並んでいる" width="720" height="1564" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="feature">
+            <div>
+              <span class="label">フォーメーション</span>
+              <h3>形を決めて、盤面を一掃</h3>
+              <p>ヘキサゴン・ピラミッド・ストレート。狙った形で消せば、同じ色がまとめて消えて一気に逆転できます。どの形を、いつ作るかが勝負の分かれ目です。</p>
+            </div>
+            <div class="phone">
+              <img src="./assets/img/screen-formation-400.webp" srcset="./assets/img/screen-formation-400.webp 400w, ./assets/img/screen-formation-720.webp 720w" sizes="(min-width: 820px) 260px, 230px" alt="プレイ画面。盤面に「HEXAGON!」と表示され、フォーメーションが決まった瞬間" width="720" height="1564" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="feature yellow">
+            <div>
+              <span class="label">デイリー</span>
+              <h3>毎日変わる、60秒チャレンジ</h3>
+              <p>その日だけの盤面で、60秒のスコアアタック。全員が同じ条件で挑むので、今日の自分の順位がはっきり分かります。</p>
+            </div>
+            <div class="phone">
+              <img src="./assets/img/screen-daily-400.webp" srcset="./assets/img/screen-daily-400.webp 400w, ./assets/img/screen-daily-720.webp 720w" sizes="(min-width: 820px) 260px, 230px" alt="デイリーチャレンジの画面。今日のスコアとランキング、開始のボタンがある" width="720" height="1564" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="feature pink">
+            <div>
+              <span class="label">フレンド対戦</span>
+              <h3>友だちと、いつでも勝負</h3>
+              <p>リンクを送るか QR コードを見せるだけでフレンドに追加。オンラインの友だちに、その場で対戦を申し込めます。</p>
+            </div>
+            <div class="phone">
+              <img src="./assets/img/screen-friend-400.webp" srcset="./assets/img/screen-friend-400.webp 400w, ./assets/img/screen-friend-720.webp 720w" sizes="(min-width: 820px) 260px, 230px" alt="フレンド画面。フレンドの一覧と、リンク共有・QRコード表示のボタンがある" width="720" height="1564" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="feature green">
+            <div>
+              <span class="label">プロフィール</span>
+              <h3>戦績とバッジが、積み上がる</h3>
+              <p>勝利数、レート、決めたフォーメーションの回数。遊ぶほど記録が増え、集めたバッジがプロフィールに並びます。</p>
+            </div>
+            <div class="phone">
+              <img src="./assets/img/screen-profile-400.webp" srcset="./assets/img/screen-profile-400.webp 400w, ./assets/img/screen-profile-720.webp 720w" sizes="(min-width: 820px) 260px, 230px" alt="プロフィール画面。勝利数、レート、順位、所持バッジ、これまでの戦績が並んでいる" width="720" height="1564" loading="lazy" decoding="async">
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="section-inner">
-        <p class="section-label">Contact</p>
-        <h2 id="contact-title">お問い合わせ</h2>
+    <section class="section" aria-labelledby="modes-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="modes-title">遊び方は5つ</h2>
+          <p>その日の気分と空き時間に合わせて選べます。</p>
+        </div>
+        <ul class="modes">
+          <li><strong>ランク戦</strong><span>全国のプレイヤーとレートを競う</span></li>
+          <li><strong>フレンド</strong><span>友だちと1対1で対戦</span></li>
+          <li><strong>コンピュータ</strong><span>コンピュータ相手に練習</span></li>
+          <li><strong>エンドレス</strong><span>ひとりでハイスコアに挑戦</span></li>
+          <li><strong>デイリー</strong><span>毎日変わる60秒チャレンジ</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="download">
+          <div>
+            <h2 id="download-title">さっそく、1戦。</h2>
+            <p>App Store から無料でダウンロードできます。</p>
+            <div class="cta-row">
+              <a class="btn large" href="https://apps.apple.com/jp/app/id6766177240">App Store で無料ダウンロード</a>
+            </div>
+          </div>
+          <p class="qr">
+            <img src="./assets/images/QRcode_Hexagon_iOS.png" alt="App Store のヘキサゴンのページを開く QR コード" width="132" height="132" loading="lazy">
+            iPhone で読み取る
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-head">
+            <h2 id="contact-title">お問い合わせ</h2>
+            <p>不具合のご報告やご質問は、メールで受け付けています。</p>
+          </div>
+          <ul>
+            <li>右のフォームに入力して「メールを作成」を押すと、お使いのメールアプリが開きます。</li>
+            <li>プレイヤー ID は、アプリのプロフィール画面で確認できます。</li>
+            <li>ご返信まで数日ほどお時間をいただく場合があります。</li>
+          </ul>
+          <p style="margin-top:14px">メールアプリが開かないときは、<a href="mailto:takutonkatsu.dev@gmail.com">takutonkatsu.dev@gmail.com</a> まで直接お送りください。</p>
+        </div>
         <form class="contact-form" id="contactForm">
           <label>
-            プレイヤー名
-            <input id="playerName" name="playerName" type="text" autocomplete="name" placeholder="例: プレイヤー">
+            <span>プレイヤー名 <span class="optional">（任意）</span></span>
+            <input id="playerName" name="playerName" type="text" autocomplete="nickname" placeholder="例：プレイヤー">
           </label>
           <label>
-            プレイヤーID
-            <input id="playerId" name="playerId" type="text" inputmode="text" placeholder="例: ABC123">
+            <span>プレイヤー ID <span class="optional">（任意）</span></span>
+            <input id="playerId" name="playerId" type="text" autocomplete="off" autocapitalize="characters" placeholder="例：ABC123">
           </label>
           <label>
-            お問い合わせ内容
-            <textarea id="message" name="message" placeholder="できるだけ詳しく状況をご記入ください。"></textarea>
+            <span>お問い合わせ内容</span>
+            <textarea id="message" name="message" required placeholder="いつ、どの画面で、何が起きたかを、できるだけ詳しくお書きください。"></textarea>
           </label>
-          <p class="form-help">メールアプリが開き、入力内容を本文に入れた状態で送信準備をします。</p>
-          <p class="form-help">ご返信までに数日ほどお時間をいただく場合があります。あらかじめご了承ください。</p>
-          <button class="button primary" type="submit">メールを作成</button>
+          <p class="help">このページから直接は送信されません。開いたメールの内容を確かめてから送信してください。</p>
+          <button class="btn" type="submit">メールを作成</button>
         </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span><a href="https://takutonkatsu.com/">takutonkatsu</a> / <a href="./terms.html">利用規約</a> / <a href="./privacy.html">プライバシーポリシー</a> / <a href="./tokushoho.html">特定商取引法表記</a></span>
-    <span>&copy; 2026 Takutonkatsu</span>
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul>
+        <li><a href="./terms.html">利用規約</a></li>
+        <li><a href="./privacy.html">プライバシーポリシー</a></li>
+        <li><a href="./tokushoho.html">特定商取引法に基づく表記</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+        <li><a href="https://takutonkatsu.com/">Takutonkatsu</a></li>
+      </ul>
+      <p>&copy; 2026 Takutonkatsu</p>
+    </div>
   </footer>
 
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const siteMenu = document.getElementById('siteMenu');
-    const form = document.getElementById('contactForm');
-
-    const closeMenu = () => {
-      siteMenu.hidden = true;
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'メニューを開く');
-    };
-
-    menuToggle.addEventListener('click', () => {
-      const willOpen = siteMenu.hidden;
-      siteMenu.hidden = !willOpen;
-      menuToggle.setAttribute('aria-expanded', String(willOpen));
-      menuToggle.setAttribute('aria-label', willOpen ? 'メニューを閉じる' : 'メニューを開く');
-    });
-
-    siteMenu.addEventListener('click', (event) => {
-      if (event.target.closest('a')) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('click', (event) => {
-      if (!siteMenu.hidden && !event.target.closest('.site-header')) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !siteMenu.hidden) {
-        closeMenu();
-      }
-    });
-
-    form.addEventListener('submit', (event) => {
+    document.getElementById('contactForm').addEventListener('submit', (event) => {
       event.preventDefault();
-
-      const playerName = document.getElementById('playerName').value.trim();
-      const playerId = document.getElementById('playerId').value.trim();
-      const message = document.getElementById('message').value.trim();
+      const value = (id) => document.getElementById(id).value.trim();
       const body = [
         'ヘキサゴンについて問い合わせます。',
         '',
-        `プレイヤー名: ${playerName || '未入力'}`,
-        `プレイヤーID: ${playerId || '未入力'}`,
+        `プレイヤー名: ${value('playerName') || '未入力'}`,
+        `プレイヤーID: ${value('playerId') || '未入力'}`,
         '',
         'お問い合わせ内容:',
-        message || '未入力',
-        '',
-        '---',
-        '送信前に内容をご確認ください。'
+        value('message') || '未入力'
       ].join('\n');
       const subject = 'ヘキサゴン お問い合わせ';
-      const mailto = `mailto:takutonkatsu.dev@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      window.location.href = mailto;
+      window.location.href = `mailto:takutonkatsu.dev@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   </script>
 </body>
